@@ -1,0 +1,19 @@
+# denna skiljer sig mellan k3as och k8s - vill du köra k8s kolla mitt repo på https://github.com/aspcodenet/linodekluster1208
+
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    providers:
+      kubernetesGateway:
+        enabled: true
+    gateway:
+      enabled: true
+      name: traefik-gateway
+      listeners:
+        web:
+          namespacePolicy:
+            from: All
